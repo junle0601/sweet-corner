@@ -1,0 +1,122 @@
+.birthday-gifts {
+  margin-top: 24px;
+  font-family: var(--font-zh);
+}
+
+.birthday-gifts__progress {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.birthday-gifts__ages {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0;
+}
+
+.birthday-gifts__age {
+  width: 100%;
+  min-height: 80px;
+  padding: 12px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--rose-200);
+  border-radius: 14px;
+  background: var(--rose-50);
+  color: var(--rose-600);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.birthday-gifts__age small { font-size: 11px; }
+.birthday-gifts__age[aria-pressed='true'] {
+  border-color: var(--rose-600);
+  box-shadow: inset 0 0 0 1px var(--rose-600);
+  background: var(--rose-100);
+}
+.birthday-gifts__age:disabled {
+  background: #f4f1f2;
+  color: #8a7c80;
+  border-color: #e5dde0;
+  cursor: not-allowed;
+}
+.birthday-gifts button:focus-visible {
+  outline: 3px solid var(--rose-600);
+  outline-offset: 3px;
+}
+.birthday-gifts__detail {
+  padding: 24px 20px;
+  background: var(--rose-50);
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.birthday-gifts__eyebrow {
+  color: var(--rose-600);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.birthday-gifts__description,
+.birthday-gifts__reveal p {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+.birthday-gifts__story-title {
+  margin-bottom: 24px;
+  font-size: clamp(19px, 4vw, 24px);
+  line-height: 1.6;
+  scroll-margin-top: 24px;
+}
+.birthday-gifts__description {
+  max-width: 36em;
+  margin: 0 auto 28px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.95;
+}
+.birthday-gifts__reveal h4 { margin-bottom: 12px; font-size: 21px; }
+.birthday-gifts__photo {
+  display: block;
+  max-width: 100%;
+  max-height: 50vh;
+  width: auto;
+  height: auto;
+  margin: 18px auto 0;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.birthday-gifts__next { margin-top: 20px; }
+.birthday-gifts__story-media {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  margin: 0 auto 28px;
+  max-width: 36em;
+}
+.birthday-gifts__story-media figure {
+  min-width: 0;
+  margin: 0;
+}
+.birthday-gifts__story-media .birthday-gifts__photo,
+.birthday-gifts__story-media .secret-video {
+  margin-top: 0;
+}
+.birthday-gifts__story-media figcaption {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+@media (max-width: 600px) {
+  .birthday-gifts__ages { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .birthday-gifts__detail { padding: 20px 12px; }
+}

@@ -1,0 +1,352 @@
+.add-activity__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 43, 43, 0.55);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    animation: fade-in 0.15s ease;
+
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.add-activity {
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: var(--shadow-pop);
+
+}
+
+.add-activity__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: var(--rose-50);
+    color: var(--ink-soft);
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.add-activity__close:hover {
+    background: var(--rose-100);
+}
+
+.add-activity__title {
+    font-size: 24px;
+    margin-top: 4px;
+}
+
+.add-activity__form {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.add-activity__dropzone {
+    border: 1.5px dashed var(--rose-200);
+    border-radius: var(--radius-md);
+    background: var(--rose-50);
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--rose-600);
+    font-size: 14px;
+    font-weight: 500;
+    overflow: hidden;
+    padding: 0;
+}
+
+.add-activity__dropzone:hover {
+    background: var(--rose-100);
+}
+
+.add-activity__dropzone-icon {
+    font-size: 24px;
+}
+
+.add-activity__preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.add-activity__question-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+}
+
+.add-activity__question-card:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.add-activity__row {
+    display: grid;
+    /* 2 equal-wdith cols */
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.add-activity__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.add-activity__field-label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.add-activity__field input,
+.add-activity__field textarea {
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 14.5px;
+    font-family: var(--font-body);
+    color: var(--ink);
+    resize: vertical;
+}
+
+.add-activity__field input:focus,
+.add-activity__field textarea:focus {
+    border-color: var(--rose-500);
+    outline: none;
+}
+
+.add-activity__toggle input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--rose-500);
+}
+
+.add-activity__questions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--rose-50);
+    border-radius: var(--radius-md);
+    padding: 16px;
+}
+
+.add-activity__question-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.add-activity__question-row input[type='text'] {
+    flex: 1;
+    min-width: 0;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    
+}
+
+.add-activity__question-row input[type='text']:focus {
+    border-color: var(--rose-500);
+    outline: none;
+}
+
+.add-activity__type-select {
+    flex-shrink: 0;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 9px 10px;
+    font-size: 13px;
+    font-family: var(--font-zh);
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.add-activity__type-select:focus {
+    border-color: var(--rose-500);
+    outline: none;
+}
+
+
+
+.add-activity__question-row input {
+    flex: 1;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: var(--font-body);
+}
+
+.add-activity__question-row input:focus {
+    border-color: var(--rose-500);
+    outline: none;
+}
+
+.add-activity__question-remove {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--ink-faint);
+    font-size: 16px;
+    border: none;
+}
+
+/* :not(:disabled) is a guardrail that prevents the hover effect from triggering if button has disabled att
+ */
+.add-activity__question-remove:hover:not(:disabled) {
+    color: var(--cal-red);
+}
+
+.add-activity__question-remove:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.add-activity__add-question {
+    /* align-self controls only this specific item, can overwrite align-items rule from
+        the parent to align itself differently.
+    */
+    align-self: flex-start;
+    border: none;
+    background: none;
+    color: var(--rose-600);
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 4px 0;
+}
+
+.add-activity__error {
+    color: var(--cal-red);
+    font-size: 13px;
+}
+.add-activity__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.add-activity__required-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+}
+
+.add-activity__required-toggle input {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--rose-500);
+}
+
+.add-activity__choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left: 4px;
+    padding-left: 14px;
+    border-left: 2px solid var(--rose-200);
+}
+.add-activity__choice-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.add-activity__choice-row input {
+    flex: 1;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 7px 11px;
+    font-size: 13.5px;
+    font-family: var(--font-body);
+    background: var(--paper);
+}
+
+.add-activity__choice-row input:focus {
+    border-color: var(--rose-500);
+    outline: none;
+}
+
+.add-activity__choice-remove {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: none;
+    background: var(--rose-50);
+    color: var(--ink-faint);
+    font-size: 13px;
+}
+
+.add-activity__choice-remove:hover:not(:disabled) {
+    color: var(--cal-red);
+}
+
+.add-activity__choice-remove:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.add-activity__add-choice {
+    align-self: flex-start;
+    border: none;
+    background: none;
+    color: var(--rose-600);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 2px 0;
+}
+
+@media (max-width: 560px) {
+    .add-activity__row {
+        grid-template-columns: 1fr;
+    }
+
+    .add-activity__question-row {
+        flex-wrap: wrap;
+    }
+
+    .add-activity__question-row input[type='text'] {
+        flex-basis: 100%;
+    }
+}
+

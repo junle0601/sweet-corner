@@ -1,0 +1,96 @@
+.navbar {
+    background: var(--paper);
+    border-bottom: 2px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index:  40;
+}
+
+.navbar__inner {
+    /* force all child elements to arrange in a neat horizontal roww by defauklt */
+    display: flex;
+    align-items: center;
+    /* one child to far left one to far right, there is a space in between */
+    justify-content: space-between;
+    height: 72px;
+    gap: 24px;
+}
+
+.navbar__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-zh);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--ink);
+    /* safety feature: prevents the brand name from breaking or wrapping onto a second line if the screen gets too narrow, keeps brand name
+    locked on a single line */
+    white-space: nowrap;
+}
+
+.navbar__heart {
+    color: var(--rose-500);
+    font-size: 18px;
+}
+
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    /* shorthand for flex-grow: 1 means can grow to fill empty space,
+    flex-shrink: 1 means can shrink if space is tight,
+    flex-basis: 0% means element starts with a base size of 0% and distributes space from there */
+    flex: 1;
+    justify-content: center;
+
+}
+
+.navbar__link {
+    font-family: var(--font-zh);
+    font-size: 15px;
+    color: var(--ink-soft);
+    padding-bottom: 6px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar__link:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+}
+
+.navbar__link--active {
+    color: var(--rose-600);
+    border-color: var(--rose-500);
+    font-weight: 600;
+}
+
+.navbar__logout {
+    border: none;
+    background: transparent;
+    color: var(--ink-faint);
+    font-size: 14px;
+    font-family: var(--font-zh);
+    padding: 8px 4px;
+}
+
+.navbar__logout:hover {
+    color: var(--rose-600);
+}
+
+@media (max-width: 720px) {
+    .navbar__inner {
+        height: 60px;
+        gap: 12px;
+    }
+    .navbar__links {
+        gap: 14px;
+        overflow-x: auto;
+        justify-content: flex-start;
+        
+    }
+    .navbar__brand-text {
+        display: none;
+    }
+}

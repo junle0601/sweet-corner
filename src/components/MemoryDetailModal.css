@@ -1,0 +1,128 @@
+.detail-modal__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 43, 43, 0.6);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    animation: fade-in 0.15s ease;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.detail-modal {
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    width: 100%;
+    max-width: 760px;
+    max-height: 88vh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    box-shadow: var(--shadow-pop);
+}
+
+.detail-modal__image-wrap {
+    background: var(--rose-50);
+
+}
+
+.detail-modal__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 260px;
+}
+
+.detail-modal__body {
+    padding: 30px 30px 34px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-modal__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.detail-modal__date {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--rose-600);
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.detail-modal__close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: var(--rose-50);
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.detail-modal__close:hover {
+    background: var(--rose-100);
+}
+
+.detail-modal__title {
+    margin-top: 14px;
+    font-size: 26px;
+}
+
+.detail-modal__desc {
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+}
+
+.detail-modal__tags {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.detail-modal__tag {
+    background: var(--rose-50);
+    color: var(--rose-600);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+}
+
+@media (max-width: 640px) {
+    .detail-modal {
+        grid-template-columns: 1fr;
+        overflow: auto;
+    }
+
+    .detail-modal__image {
+        min-height: 200px;
+    }
+}

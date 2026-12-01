@@ -1,0 +1,161 @@
+:root {
+  --rose-50: #fdf1f2;
+  --rose-100: #fbe3e7;
+  --rose-200: #f6c9d1;
+  --blush: #fdeef1;
+  --rose-500: #e8637f;
+  --rose-600: #d84a68;
+  --rose-700: #b83553;
+  --ink: #3a2b2b;
+  --ink-soft: #7c6a6a;
+  --ink-faint: #a99898;
+  --paper: #ffffff;
+  --cream: #fffaf8;
+  --line: #f0dfe2;
+
+  --cal-red: #e63950;
+  --cal-green: #279e5b;
+  --cal-blue: #2f9fd6;
+  --cal-gray: #78787c;
+  --cal-purple: #7c4fd1;
+  --cal-orange: #e2902f;
+
+  --font-display: 'Fraunces', 'Noto Sans SC', serif;
+  --font-body: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-zh: 'Noto Sans SC', 'Inter', sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+
+  --shadow-card: 0 1px 2px rgba(58, 43, 43, 0.04), 0 8px 24px -12px rgba(58, 43, 43, 0.18);
+  --shadow-pop: 0 20px 60px -20px rgba(58, 43, 43, 0.35);
+
+  color-scheme: light;
+}
+
+/* industry standard to prevent layout elements from breaking or wrapping unexpectedly when add padding or border because default / content-box
+will include width + padding + border when calculate width */
+* {
+  box-sizing: border-box;
+}
+
+/* standard CSS reset to gain total control over layout, prevents elements from touching the very edge of the screen. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* shorthand for flex-grow: 1,
+  tells the container to consume 100% of whatever empty spaces is left over on the screen
+*/
+.page-content {
+  flex: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+@media(max-width: 640px){
+  .container {
+    padding: 0 20px;
+  }
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--rose-600);
+}
+
+.btn {
+  /* ensure the button only takes up as much width as its content needs */
+  display: inline-flex; 
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 26px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font-zh);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--rose-500);
+  color: #fff;
+  box-shadow: 0 10px 24px -10px rgba(216, 74, 104, 0.65);
+}
+
+.btn-primary:hover {
+  background: var(--rose-600);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--rose-600);
+  border: 1.5px solid var(--rose-200);
+}
+
+.btn-ghost:hover {
+  background: var(--rose-50);
+}
+
+/* Checks if a visitor has toggled an option in their device settings (reduce motion) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.001ms !important;
+  }
+}
+/* Use 0.001 ms instead of none / 0s
+  Reason: defensive development strategy, in certain old web browsers, completely stripping away animations with none can cause
+  Javascript event listeners that wait for an animation to finish (like transition events) to hang or fail, breaking app's code logic.
+  Dropping the time down to unnoticeable 0.001ms ensures the animation completes instantly without breaking JS functionality.
+*/

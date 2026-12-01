@@ -1,0 +1,188 @@
+.activity-page {
+    background: var(--blush);
+    padding: 56px 0 76px;
+    /* always subtract the top height and bottom height */
+    min-height: calc(100vh - 72px - 118px);
+}
+
+.activity-page__title {
+    margin-top: 6px;
+    font-size: clamp(28px, 4vw, 36px);
+}
+
+.activity-page__subtitle {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+.activity-page__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.activity-page__add {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: var(--rose-500);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    box-shadow: 0 10px 24px -10px rgba(216, 74, 104, 0.65);
+    flex-shrink: 0;
+}
+
+.activity-page__add:hover {
+    background: var(--rose-600);
+}
+
+.activity-page__error {
+    margin-top: 16px;
+    color: var(--cal-red);
+    font-size: 13.5px;
+}
+
+.activity-page__empty {
+    margin-top: 24px;
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.activity-scroller-wrap {
+    /* stays exactly where it naturally belongs 
+    - acts as anchor for "absolute children"
+    */
+    position: relative;
+    margin-top: 36px;
+}
+
+.activity-scroller {
+    display: flex;
+    gap: 22px;
+    overflow-x: auto;
+    /* if the user scrolls and stops close to the edge of card, auto snap it perfectly into alignment but if they stop right
+    in the middle of a scroll, let it rest naturally. */
+    scroll-snap-type: proximity;
+    padding-bottom: 10px;
+    scrollbar-width: thin;
+}
+
+.activity-scroller__end {
+    /* shorthand: flex-grow:0, flex-shrink: 0, flex-basis: 4px */
+    flex: 0 0 4px;
+}
+
+.activity-card {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+    background: var(--paper);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    border: none;
+    padding: 0;
+    text-align: left;
+    font-family: var(--font-body);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px -18px rgba(58, 43, 43, 0.3);
+}
+
+.activity-card__image-wrap {
+    position: relative;
+    height: 170px;
+}
+
+.activity-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.activity-card__status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: #fff;
+    background-color: var(--cal-gray);
+}
+
+
+.activity-card__status--pending {
+  background: var(--cal-red);
+}
+
+.activity-card__status--confirmed {
+  background: var(--cal-green);
+}
+
+.activity-card__status--idea {
+  background: var(--cal-orange);
+}
+
+.activity-card__body {
+    padding: 20px 20px 22px;
+}
+
+.activity-card__date {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--rose-600);
+}
+
+.activity-card__title {
+  margin-top: 8px;
+  font-size: 19px;
+  font-family: var(--font-zh);
+}
+
+.activity-card__location {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.activity-scroller__arrow {
+    position: absolute;
+    top: 50%;
+    right: -18px;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--paper);
+    box-shadow: var(--shadow-card);
+    color: var(--rose-600);
+    font-size: 10px;
+    display: flex;
+    /* center vertically for flex */
+    align-items: center;
+    /* center horizontally for flex */
+    justify-content: center;
+}
+
+.activity-scroller__arrow:hover {
+    background: var(--rose-50);
+}
+
+@media (max-width: 720px) {
+  .activity-scroller__arrow {
+    display: none;
+  }
+}

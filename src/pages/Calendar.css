@@ -1,0 +1,135 @@
+.calendar-page {
+    background: var(--blush);
+    padding: 56px 0 72px;
+    min-height: calc(100vh - 72px - 118px);
+}
+
+.calendar-page__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.calendar-page__title {
+    text-align: center;
+    font-size: clamp(26px, 4vw, 34px);
+    font-family: var(--font-zh);
+}
+
+.calendar-page__nav {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  color: var(--rose-600);
+  font-size: 15px;
+}
+
+.calendar-page__nav:hover {
+  background: var(--rose-50);
+}
+
+.calendar-page__error {
+  text-align: center;
+  color: var(--cal-red);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+.calendar-grid {
+    background: var(--paper);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.calendar-grid__weekdays {
+    display: grid;
+    text-align: center;
+    grid-template-columns: repeat(7, 1fr);
+    border-bottom: 1px solid var(--line);
+}
+
+.calendar-grid__cells {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+.calendar-cell {
+    min-height: 100px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.calendar-cell:nth-child(7n) {
+    border-right: none;
+}
+
+.calendar-cell__day {
+    font-size: 13px;
+    color: var(--ink-faint);
+    font-weight: 500;
+}
+
+.calendar-cell--filled {
+    color: #fff;
+}
+
+.calendar-cell--filled .calendar-cell__day {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+}
+
+.calendar-cell__event-title {
+    font-family: var(--font-zh);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.calendar-cell--red {
+  background: var(--rose-600);
+}
+.calendar-cell--green {
+  background: var(--cal-green);
+}
+.calendar-cell--blue {
+  background: var(--cal-blue);
+}
+.calendar-cell--gray {
+  background: var(--cal-gray);
+}
+.calendar-cell--purple {
+  background: var(--cal-purple);
+}
+.calendar-cell--orange {
+  background: var(--cal-orange);
+}
+
+.calendar-page__hint {
+  text-align: center;
+  margin-top: 22px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  font-family: var(--font-zh);
+}
+
+@media (max-width: 720px) {
+  .calendar-cell {
+    min-height: 70px;
+    padding: 6px 6px;
+  }
+  .calendar-cell__event-title {
+    font-size: 11px;
+  }
+  .calendar-grid__weekday {
+    font-size: 11px;
+  }
+}

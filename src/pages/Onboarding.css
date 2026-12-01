@@ -1,0 +1,93 @@
+.onboarding-page {
+    min-height: calc(100vh - 72px - 118px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--blush);
+    padding: 40px 20px;
+}
+
+.onboarding-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+    padding: 44px 36px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+}
+
+.onboarding-card__heart {
+    color: var(--rose-500);
+    font-size: 26px;
+}
+
+.onboarding-card__title {
+    margin-top: 6px;
+    font-size: 24px;
+    font-family: var(--font-zh);
+}
+
+.onboarding-card__subtitle {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.7;
+}
+
+.onboarding-card__choices {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.onboarding-card__form {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+.onboarding-card__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+
+.onboarding-card__field input {
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 11px 14px;
+    font-size: 14.5px;
+    font-family: var(--font-body);
+    text-align: center;
+    letter-spacing: 0.04em;
+}
+
+.onboarding-card__field input:focus {
+    border-color: var(--rose-500);
+    outline: none;
+}
+
+.onboarding-card__error {
+    color: var(--cal-red);
+    font-size: 13px;
+    text-align: center;
+}
+
+.onboarding-card__back {
+    border: none;
+    background: none;
+    color: var(--ink-faint);
+    font-size: 13px;
+    padding: 4px 0;
+}
+
+.onboarding-card__back:hover {
+    color: var(--rose-600);
+}
